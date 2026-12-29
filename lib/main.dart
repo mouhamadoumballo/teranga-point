@@ -1,12 +1,26 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'pages/page_accueil.dart';
 
 void main() {
   runApp(const MonApplication());
 }
 
-class MonApplication extends StatelessWidget {
+class MonApplication extends StatefulWidget {
   const MonApplication({super.key});
+
+  @override
+  State<MonApplication> createState() => _MonApplicationState();
+}
+
+class _MonApplicationState extends State<MonApplication> {
+
+  bool modeSombre = false;
+
+  void changerTheme() {
+    setState(() {
+      modeSombre = !modeSombre;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -15,11 +29,33 @@ class MonApplication extends StatelessWidget {
 
       debugShowCheckedModeBanner: false,
 
+      themeMode: modeSombre
+          ? ThemeMode.dark
+          : ThemeMode.light,
+
+      // MODE CLAIR
       theme: ThemeData(
-        primarySwatch: Colors.green,
+        useMaterial3: true,
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: Colors.green,
+          brightness: Brightness.light,
+        ),
+        scaffoldBackgroundColor: Colors.grey.shade50,
       ),
 
-      home: const PageAccueil(),
+      // MODE SOMBRE
+      darkTheme: ThemeData(
+        useMaterial3: true,
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: Colors.green,
+          brightness: Brightness.dark,
+        ),
+      ),
+
+      home: PageAccueil(
+        modeSombre: modeSombre,
+        changerTheme: changerTheme,
+      ),
     );
   }
 }
